@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://applismalines.github.io/sitemap.xml

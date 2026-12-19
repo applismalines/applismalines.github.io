@@ -3,8 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Applis Malines</title>
+<title>Applis Malines – Différé Malin et Shadow Malin, applis Android</title>
 <meta name="description" content="Des petites applis malines pour simplifier le quotidien. Sans compte, sans publicité, elles marchent hors connexion.">
+<link rel="canonical" href="https://applismalines.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Applis Malines">
+<meta property="og:title" content="Applis Malines">
+<meta property="og:description" content="Des petites applis malines pour simplifier le quotidien. Sans compte, sans publicité, elles marchent hors connexion.">
+<meta property="og:url" content="https://applismalines.github.io/">
+<meta property="og:image" content="https://applismalines.github.io/og/accueil.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="differe-malin-icon.png" type="image/png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://applismalines.github.io/#org","name":"Applis Malines","url":"https://applismalines.github.io/","email":"applis.malines@gmail.com"},
+{"@type":"MobileApplication","name":"Différé Malin","operatingSystem":"Android","applicationCategory":"UtilitiesApplication","url":"https://applismalines.github.io/differe-malin/","downloadUrl":"https://play.google.com/store/apps/details?id=fr.differemalin","inLanguage":"fr","publisher":{"@id":"https://applismalines.github.io/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}},
+{"@type":"MobileApplication","name":"Shadow Malin","operatingSystem":"Android","applicationCategory":"SportsApplication","url":"https://applismalines.github.io/shadow-malin/","downloadUrl":"https://play.google.com/store/apps/details?id=fr.shadowmalin","inLanguage":"fr","publisher":{"@id":"https://applismalines.github.io/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}
+]}
+</script>
 <!-- Balise de validation Google Search Console : coller ici la balise fournie -->
 <style>
 :root{--bg:#0f1430;--fg:#f4f5fb;--muted:#a9afcc;--yellow:#ffc531;--card:#1a2148;--line:#2b3466}
@@ -19,8 +38,13 @@ h2{font-size:1.1rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mu
 .app img{width:64px;height:64px;border-radius:14px;flex:none}
 .app b{display:block;font-size:1.1rem}
 .app small{color:var(--muted);font-size:.95rem}
-.soon{opacity:.7}
-.soon .ph{width:64px;height:64px;border-radius:14px;background:var(--line);display:grid;place-items:center;font-size:1.8rem;flex:none}
+.liens{display:flex;flex-wrap:wrap;gap:8px 18px;margin:-4px 0 0 96px;font-size:.95rem}
+.liens a{color:var(--yellow)}
+section.detail{margin-top:44px}
+section.detail h3{font-size:1.25rem;margin:0 0 8px}
+section.detail p,section.detail li{color:#d6d9ec}
+section.detail ul{padding-left:1.2em}
+section.detail a{color:var(--yellow)}
 footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
 footer a{color:var(--yellow)}
 </style>
@@ -30,18 +54,41 @@ footer a{color:var(--yellow)}
   <h1>Applis <span>Malines</span></h1>
   <p class="lead">Des petites applis malines pour simplifier le quotidien. Sans compte, sans publicité, elles marchent hors connexion.</p>
   <h2>Nos applis</h2>
-  <a class="app" href="differe-malin/">
+  <a class="app" href="https://play.google.com/store/apps/details?id=fr.differemalin">
     <img src="differe-malin-icon.png" alt="">
     <span><b>Différé Malin</b><small>Le différé à régler sur vos machines pour qu'elles tournent aux heures les moins chères.</small></span>
   </a>
-  <div class="app soon">
-    <span class="ph">🏸</span>
-    <span><b>Shadow Badminton</b><small>Entraînement au shadow badminton. Bientôt disponible.</small></span>
-  </div>
+  <p class="liens"><a href="https://play.google.com/store/apps/details?id=fr.differemalin">Sur Google Play</a><a href="differe-malin/">Essayer dans le navigateur</a></p>
+  <a class="app" href="https://play.google.com/store/apps/details?id=fr.shadowmalin">
+    <img src="shadow-malin-icon.png" alt="">
+    <span><b>Shadow Malin</b><small>Entraînement au shadow badminton : les zones du terrain s'allument, vous vous déplacez.</small></span>
+  </a>
+  <p class="liens"><a href="https://play.google.com/store/apps/details?id=fr.shadowmalin">Sur Google Play</a><a href="shadow-malin/">Essayer dans le navigateur</a></p>
+
+  <section class="detail" id="differe-malin">
+    <h3>Différé Malin : lancer le lave-linge en heures creuses</h3>
+    <p>Votre lave-linge ou votre lave-vaisselle a un bouton « départ différé », mais il faut calculer combien d'heures régler pour que le programme tourne pendant les heures creuses. Différé Malin fait ce calcul : vous indiquez vos heures creuses et la durée du programme, l'appli affiche le différé à saisir sur la machine.</p>
+    <ul>
+      <li>Fonctionne avec le lave-linge, le lave-vaisselle, le sèche-linge.</li>
+      <li>L'appli affiche aussi l'heure à laquelle le cycle se termine.</li>
+      <li>Version Pro : suivi de l'offre EDF Tempo, avec la couleur du lendemain.</li>
+    </ul>
+  </section>
+
+  <section class="detail" id="shadow-malin">
+    <h3>Shadow Malin : s'entraîner au badminton seul</h3>
+    <p>Le shadow, c'est travailler ses déplacements sur le terrain sans volant. Shadow Malin allume les zones du terrain une par une et vous annonce où aller, avec des bips ou une voix. Vous réglez la durée des séances et le rythme.</p>
+    <ul>
+      <li>Séances de déplacements à régler soi-même, pour l'échauffement ou le travail physique.</li>
+      <li>Réflexe couleurs : vous bougez selon la couleur qui s'affiche, pour travailler la réaction.</li>
+      <li>Suivi du cordage de vos raquettes.</li>
+    </ul>
+  </section>
+
   <footer>
     <p>Applis Malines · LE LOUEDEC Nolwenn, entreprise individuelle · SIRET 982 223 521 00013<br>
     Contact : <a href="mailto:applis.malines@gmail.com">applis.malines@gmail.com</a><br>
-    <a href="differe-malin/confidentialite.html">Politique de confidentialité de Différé Malin</a></p>
+    Politiques de confidentialité : <a href="differe-malin/confidentialite.html">Différé Malin</a> · <a href="shadow-malin/confidentialite.html">Shadow Malin</a></p>
   </footer>
 </main>
 </body>
