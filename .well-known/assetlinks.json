@@ -1,21 +1,19 @@
 [
   {
-    "relation": [
-      "delegate_permission/common.handle_all_urls"
-    ],
+    "relation": ["delegate_permission/common.handle_all_urls"],
     "target": {
       "namespace": "android_app",
       "package_name": "fr.differemalin",
       "sha256_cert_fingerprints": [
         "9A:38:39:A7:29:6A:6C:4B:98:1C:BF:3C:5F:DC:79:1D:3F:85:40:A4:2D:76:FA:7D:64:84:2A:2A:EB:BF:1B:DF",
-        "61:3F:BF:E6:5C:1C:CA:A7:72:FA:02:5E:53:05:47:B5:29:04:F4:28:91:61:C7:5B:24:8A:DD:C6:24:6B:6E:48"
+        "61:3F:BF:E6:5C:1C:CA:A7:72:FA:02:5E:53:05:47:B5:29:04:F4:28:91:61:C7:5B:24:8A:DD:C6:24:6B:6E:48",
+        "AF:8C:B7:20:29:88:B6:44:0C:DC:74:C9:0C:96:0E:E8:62:3E:9C:39:84:C1:0F:03:09:26:FB:95:53:39:A5:62",
+        "CD:08:CB:C0:40:2B:09:60:D7:01:EB:7B:D9:C2:22:A5:07:AE:D3:E1:CB:83:FC:29:E3:09:DD:9B:66:01:95:DF"
       ]
     }
   },
   {
-    "relation": [
-      "delegate_permission/common.handle_all_urls"
-    ],
+    "relation": ["delegate_permission/common.handle_all_urls"],
     "target": {
       "namespace": "android_app",
       "package_name": "fr.differemalin.pro",
@@ -25,15 +23,25 @@
     }
   },
   {
-    "relation": [
-      "delegate_permission/common.handle_all_urls"
-    ],
+    "relation": ["delegate_permission/common.handle_all_urls"],
     "target": {
       "namespace": "android_app",
       "package_name": "fr.shadowmalin",
       "sha256_cert_fingerprints": [
         "C5:F9:79:20:21:FE:CB:62:40:FB:54:AF:B2:C2:AB:AC:30:0F:B1:6A:4E:6B:A2:54:17:C2:9F:91:BA:98:D1:09",
-        "06:15:0C:1C:9B:FB:CE:C4:61:BA:85:ED:2D:5A:39:79:81:27:0E:E7:CC:AE:C4:1D:7B:88:5A:2B:CE:0F:29:B7"
+        "06:15:0C:1C:9B:FB:CE:C4:61:BA:85:ED:2D:5A:39:79:81:27:0E:E7:CC:AE:C4:1D:7B:88:5A:2B:CE:0F:29:B7",
+        "52:C6:5B:CC:A3:E0:90:27:8E:23:53:39:EA:EF:CB:08:AE:CE:29:56:3C:B6:CB:84:8A:09:3A:38:DD:DB:E2:47",
+        "1D:87:CE:C2:CD:A8:D2:70:5D:62:AE:EC:43:1A:B2:F4:C2:97:F4:44:8A:5E:54:91:9D:94:00:1B:5E:A8:E5:95"
+      ]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "fr.agendamalin",
+      "sha256_cert_fingerprints": [
+        "2A:A3:39:B0:D3:37:B6:E7:86:B7:2B:C8:D7:B1:59:62:1C:5D:9D:C6:20:61:E4:1A:C8:91:07:74:BD:8A:77:4F"
       ]
     }
   }
