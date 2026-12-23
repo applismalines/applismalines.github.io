@@ -61,7 +61,8 @@ a.btn{display:block;text-align:center;text-decoration:none;font-weight:600;paddi
     document.getElementById('err').style.display = 'block';
     return;
   }
-  var title = (q.t || 'Entraînement').slice(0, 200), place = (q.l || '').slice(0, 300);
+  var title = (q.t || 'Entraînement').slice(0, 200), place = (q.l || '').trim().slice(0, 300);
+  if (place) place = place.charAt(0).toLocaleUpperCase('fr-FR') + place.slice(1);
 
   function hm(d) {
     var h = d.getHours(), m = d.getMinutes();
