@@ -19,6 +19,10 @@ h1{font-size:1.45rem;margin:0 0 14px;line-height:1.25}
 a.btn{display:block;text-align:center;text-decoration:none;font-weight:600;padding:15px;border-radius:14px;font-size:17px}
 .primary{background:#FDC92A;color:#0f1430}
 .secondary{background:transparent;color:#eceef6;border:2px solid #2b3466}
+.hint{color:#eceef6;font-size:15px;margin:14px 0 0;text-align:center}
+.hint:empty{display:none}
+.alt{color:#a9afcc;font-size:14px;margin-top:16px;text-align:center}
+.alt a{color:#FDC92A}
 .note{color:#a9afcc;font-size:13px;margin-top:18px;text-align:center}
 .err{display:none}
 </style></head>
@@ -31,9 +35,10 @@ a.btn{display:block;text-align:center;text-decoration:none;font-weight:600;paddi
     <div class="row"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#FDC92A" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span id="hours"></span></div>
     <div class="row" id="placeRow"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#FDC92A" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span id="place"></span></div>
     <div class="buttons">
-      <a class="btn primary" id="google" target="_blank" rel="noopener">Google Agenda</a>
-      <a class="btn secondary" id="other">iPhone / autre</a>
+      <a class="btn primary" id="add">Ajouter à mon agenda</a>
     </div>
+    <p class="hint" id="hint"></p>
+    <p class="alt">Autre agenda : <a id="altIcs">fichier .ics</a> · <a id="altGoogle" target="_blank" rel="noopener">Google Agenda sur le web</a></p>
     <p class="note">Les informations de la séance restent dans ce lien : cette page ne les envoie nulle part.</p>
   </div>
   <div class="card err" id="err">
@@ -81,7 +86,6 @@ a.btn{display:block;text-align:center;text-decoration:none;font-weight:600;paddi
     + '&text=' + encodeURIComponent(title)
     + '&dates=' + utc(start) + '/' + utc(end)
     + (place ? '&location=' + encodeURIComponent(place) : '');
-  document.getElementById('google').href = g;
 
   function esc(s) { return s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n'); }
   var ics = [
@@ -93,14 +97,32 @@ a.btn{display:block;text-align:center;text-decoration:none;font-weight:600;paddi
     'SUMMARY:' + esc(title)
   ].concat(place ? ['LOCATION:' + esc(place)] : []).concat(['END:VEVENT', 'END:VCALENDAR']).join('\r\n') + '\r\n';
 
-  var other = document.getElementById('other');
-  var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var add = document.getElementById('add'), hint = document.getElementById('hint');
+  var ua = navigator.userAgent;
+  var ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var android = /Android/i.test(ua);
+  var icsData = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
+  var icsBlob = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+
+  var altIcs = document.getElementById('altIcs'), altGoogle = document.getElementById('altGoogle');
+  altGoogle.href = g;
+  if (ios) altIcs.href = icsData; else { altIcs.href = icsBlob; altIcs.download = 'seance.ics'; }
+
   if (ios) {
-    // Safari ouvre directement la fiche « Ajouter au calendrier ».
-    other.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
+    // iPhone : Safari affiche directement la fiche « Ajouter au calendrier ».
+    add.href = icsData;
+  } else if (android && q.m !== 'ics') {
+    // Android : ouvre l'appli Google Agenda avec la séance préremplie (lien vérifié calendar.google.com).
+    // Sans cette appli, Chrome revient sur cette page en mode fichier .ics (agenda Samsung, etc.).
+    var back = location.href.split('#')[0] + location.hash + '&m=ics';
+    add.href = 'intent://' + g.replace(/^https:\/\//, '')
+      + '#Intent;scheme=https;package=com.google.android.calendar;S.browser_fallback_url=' + encodeURIComponent(back) + ';end';
+  } else if (android) {
+    add.href = icsBlob; add.download = 'seance.ics';
+    hint.textContent = 'Touche le bouton, puis ouvre le fichier téléchargé : ton agenda propose d\'ajouter la séance.';
   } else {
-    other.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
-    other.download = 'seance.ics';
+    // Ordinateur : Google Agenda sur le web, ou le fichier .ics plus bas.
+    add.href = g; add.target = '_blank'; add.rel = 'noopener';
   }
 })();
 </script>
